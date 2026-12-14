@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "name": "Example RP (replace with user project)",
+  "platform": "fivem",
+  "edition": "legacy",
+  "framework": "qbox",
+  "free_resources_only": true,
+  "scope": {
+    "included": [
+      "identity",
+      "inventory",
+      "economy",
+      "civilian_jobs"
+    ],
+    "excluded": [
+      "disease",
+      "enhanced",
+      "custom_core",
+      "paid_resources"
+    ],
+    "deferred": []
+  },
+  "targets": {
+    "concurrent_players": 24,
+    "client_fps": 60,
+    "client_hardware": "example only: replace with actual target",
+    "resolution": "1920x1080",
+    "environment": "local"
+  },
+  "decisions": [],
+  "assumptions": [
+    "All numeric targets are illustrative; replace after interview and verify platform capacity."
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "module": "identity",
+      "priority": "MUST",
+      "acceptance": "Actual test character can connect, create, spawn and reconnect with the same identity."
+    },
+    {
+      "id": "REQ-002",
+      "module": "inventory",
+      "priority": "MUST",
+      "acceptance": "Real player moves and uses an item; duplicate request does not duplicate it."
+    },
+    {
+      "id": "REQ-003",
+      "module": "economy",
+      "priority": "MUST",
+      "acceptance": "Actual test purchase and transfer persist; invalid amount rejected."
+    },
+    {
+      "id": "REQ-004",
+      "module": "civilian_jobs",
+      "priority": "MUST",
+      "acceptance": "Real player completes configured job and receives one reward."
+    }
+  ]
+}

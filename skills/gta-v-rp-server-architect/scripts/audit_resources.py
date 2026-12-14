@@ -31,7 +31,7 @@ def audit(root, cfg=None):
             for dep in entry["dependencies"]:
                 if not dep.startswith("/") and dep not in resources:
                     findings.append({"kind":"dependency_not_found_statically","resource":name,"dependency":dep})
-    graph = {name: set(e["dependencies"][i] for e in entries for i in range(len(e["dependencies"])) if e["dependencies"][i] in resources) for name, entries in resources.items()}
+    graph = {name: {dep for e in entries for dep in e["dependencies"] if dep in resources} for name, entries in resources.items()}
     active, done = set(), set()
     def visit(name, trail):
         if name in active:
