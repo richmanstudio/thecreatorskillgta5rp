@@ -20,7 +20,7 @@ def audit(root, cfg=None):
                 continue
             folder = path.parent
             text = path.read_text(encoding="utf-8", errors="replace")
-            deps = set(m[2] for m in SINGLE.findall(text))
+            deps = set(m[1] for m in SINGLE.findall(text))
             for match in GROUP.findall(text):
                 deps.update(QUOTED.findall(match))
             resources[folder.name].append({"path":str(folder.relative_to(root)), "dependencies":sorted(deps), "manifest":filename})
