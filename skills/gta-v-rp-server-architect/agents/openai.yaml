@@ -1,0 +1,4 @@
+interface:
+  display_name: "The Creator — GTA V RP"
+  short_description: "Build and verify complete FiveM Legacy RP servers"
+  default_prompt: "Use $gta-v-rp-server-architect to gather requirements and build, integrate, test, and prepare my GTA V Legacy RP server for launch."

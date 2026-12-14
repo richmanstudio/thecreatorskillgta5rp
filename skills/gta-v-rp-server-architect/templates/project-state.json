@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "phase": "P0",
+  "framework": null,
+  "target": "FiveM GTA V Legacy",
+  "next_action": "Inspect workspace and collect unresolved requirements",
+  "assumptions": [],
+  "blockers": [],
+  "tasks": [],
+  "gates": []
+}

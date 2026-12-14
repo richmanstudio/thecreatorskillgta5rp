@@ -1,0 +1,3 @@
+# Resource record format
+
+Each entry in resources.json: name, source_url (canonical HTTPS), revision (immutable commit or release identifier), sha256 (required for archive downloads), license, license_url, review_status (approved/rejected/pending), free (boolean), commercial_use (boolean if commercial project), redistribute (boolean), modify (boolean), dependencies (array), install_path (relative), reviewed_at, notes. Only approved and free entries may be installed. Verify commercial rights when applicable, keep upstream notices and patch provenance. A release tag alone does not ensure immutability; record digest or commit.
