@@ -66,7 +66,11 @@ def main():
             archive = t/f"bad-{idx}.zip"
             with zipfile.ZipFile(archive,"w") as z:
                 for name in names:
-                    z.writestr(name,"fixture")
+                    entry = zipfile.ZipInfo("fixture")
+                    # Preserve intentionally malformed raw names on Windows as well.
+                    entry.filename = name
+                    entry.orig_filename = name
+                    z.writestr(entry,"fixture")
             target = t/f"bad-out-{idx}"
             run(SCRIPTS/"inspect_archive.py", archive, "--extract", target, expected=1)
             require(not target.exists(), "unsafe archive extracted")
