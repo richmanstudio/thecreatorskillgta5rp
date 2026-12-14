@@ -15,7 +15,10 @@ def inspect(z, max_bytes, max_files):
     paths = {}
     reserved = re.compile(r"^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)", re.I)
     for i in entries:
-        name = i.filename
+        # ZipInfo normalizes backslashes on Windows and truncates NUL names.
+        name = i.orig_filename
+        if name != i.filename:
+            raise ValueError(f"normalized unsafe archive path: {name!r}")
         path = PurePosixPath(name)
         raw_parts = name.rstrip("/").split("/")
         if not name or path.is_absolute() or chr(92) in name or any(x in ("", ".", "..") for x in raw_parts):
