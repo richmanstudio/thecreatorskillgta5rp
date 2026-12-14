@@ -1,10 +1,12 @@
-# The Creator Skill — GTA V RP
+# The Creator Skill — GTA V RP 1.0.0
+
+[Русская инструкция](README.ru.md) · [Changelog](CHANGELOG.md)
 
 A reusable Agent Skill for Codex that builds, extends and verifies FiveM GTA V Legacy roleplay servers from a user brief. Uses an existing ESX Legacy, Qbox or verified QBCore framework; free, legally usable resources only. Not a prebuilt server or an official Rockstar/Cfx/OpenAI product.
 
 ## Install
 
-Clone this repository into a temporary directory, review the skill, and copy `skills/gta-v-rp-server-architect/` into a skill directory supported by your Codex version (for example the target project's `.agents/skills/`). See [Codex skills](https://developers.openai.com/codex/skills) for current discovery rules. Open the target project in Codex Desktop, CLI or IDE; select the skill explicitly if supported.
+Clone this repository into a temporary directory, review the skill, run `python install.py /path/to/target-project` (Python 3.10+) or manually copy `skills/gta-v-rp-server-architect/` into a skill directory supported by your Codex version (for example the target project's `.agents/skills/`). See [Codex skills](https://developers.openai.com/codex/skills) for current discovery rules. Open the target project in Codex Desktop, CLI or IDE; select the skill explicitly if supported.
 
 ## Use
 
@@ -19,3 +21,7 @@ A supported coding-agent environment with workspace write access, terminal and n
 ## Package
 
 See `skills/gta-v-rp-server-architect/SKILL.md` and its references, scripts and templates. Original skill licensing is pending repository-owner selection; upstream resources retain their own licenses.
+
+## Package checks
+
+Run `python verify_package.py` from the repository root. This checks package structure, local links, Python syntax and helper smoke tests; it is not a model benchmark or in-game certification.

@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "players": 24,
+  "hours": 72,
+  "starting_balance": 1000,
+  "archetypes": [
+    {"name": "civilian", "weight": 70, "income_per_hour": 200, "sink_per_hour": 140},
+    {"name": "business", "weight": 20, "income_per_hour": 300, "sink_per_hour": 230},
+    {"name": "service", "weight": 10, "income_per_hour": 250, "sink_per_hour": 180}
+  ]
+}

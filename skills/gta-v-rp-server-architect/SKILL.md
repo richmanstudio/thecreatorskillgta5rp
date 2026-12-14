@@ -38,6 +38,17 @@ Act as accountable technical lead, game designer, resource researcher, gameplay 
 - [quality](references/quality.md): test matrix, evidence, release gates, handover.
 - [role briefs](references/roles.md): optional specialist delegation.
 
+## Deep implementation playbooks
+
+Read these when selecting or implementing the corresponding domain. They extend, rather than replace, the core references.
+- [framework bootstrap](references/bootstrap.md): current recipe verification, installation, migration, startup and diagnostics.
+- [feature implementation](references/implementation.md): contracts, data ownership, transaction and lifecycle scenarios for all major modules.
+- [delivery engineering](references/delivery.md): concrete run commands, security boundaries, release preflight and acceptance.
+- [resource discovery catalog](references/resource-catalog.md): candidate sources to verify, compatibility and rejection rules.
+- [acceptance matrix](references/acceptance-matrix.md): minimum scenarios for chosen features and failure recovery.
+
+Use scripts/doctor.py for capability inventory; scripts/inspect_archive.py before importing ZIP resources; scripts/audit_resources.py for static resource diagnostics; scripts/probe_server.py for authorized local HTTP readiness; scripts/model_economy.py for reproducible scenario exploration. These are helpers, not replacements for runtime tests. Read scripts/README.md. Never use a helper exit code as proof of in-game behavior.
+
 ## Execution
 
 Maintain traceability from each requirement to implementation, tests and evidence. Use actual project-local paths and supported APIs. Implement by feature slices with migrations, failure states, UI, permission checks, logs and tests in the same slice. Install dependencies only after license/security review and pin exact revisions. Test on a private staging/local instance. Commit scoped changes if authorized; preserve user changes and never force push. Keep evidence and progress up to date after each slice and before context limits. If blocked, record exact command/result, attempt safe alternatives and finish independent tasks. Only ask further questions if scope cannot be safely resolved or approval is necessary.
